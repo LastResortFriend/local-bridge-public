@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "enabled": false,
+  "model": null,
+  "digest": null,
+  "num_ctx": 4096,
+  "num_predict": 512
+}

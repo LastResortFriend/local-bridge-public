@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Read-only observations from the Local Bridge workspace.">
+  <title>Local Bridge · Workspace overview</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace overview</a>
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#main" aria-label="Local Bridge overview">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V9m24 16V9M4 15c5 0 6-8 12-8s7 8 12 8M4 23h24M10 12v11m6-16v16m6-11v11"/></svg>
+      <span>Local Bridge<span class="brand-caption">WORKSPACE OBSERVATORY</span></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link" href="#main"><span aria-hidden="true">◫</span>Overview</a>
+      <a class="nav-link" href="/console"><span aria-hidden="true">✧</span>Prompt console · GPT</a>
+      <a class="nav-link" href="#agents"><span aria-hidden="true">◎</span>Agent activity</a>
+      <a class="nav-link" href="#work-items"><span aria-hidden="true">▤</span>Work items</a>
+      <a class="nav-link" href="#advisors"><span aria-hidden="true">✧</span>DeepSeek advice</a>
+      <a class="nav-link" href="#commands"><span aria-hidden="true">≡</span>Command trail</a>
+      <a class="nav-link" href="#proposals"><span aria-hidden="true">◇</span>Proposals</a>
+      <a class="nav-link" href="#verification"><span aria-hidden="true">✓</span>Verification</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="read-only-mark"><span class="small-dot"></span> Local workspace console</div>
+      <p>Observe and ask here.<br>Execute through Bridge.</p>
+      <a id="repository-link" target="_blank" rel="noopener noreferrer">Open repository <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+  <div class="workspace-shell">
+    <header class="topbar">
+      <div class="workspace-picker"><label for="workspace">Workspace</label><select id="workspace"><option value="">Loading workspaces…</option></select></div>
+      <div class="connection"><span class="connection-dot" id="connection-dot"></span><span id="connection-status" role="status">Connecting</span><span class="local-label">LOCAL</span></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading">
+        <div><p class="eyebrow">LOCAL BRIDGE / OVERVIEW</p><h1>Work, in view.</h1><p class="page-subtitle">What changed, what is visible, and what needs attention.</p></div>
+        <div class="observation-time"><span>LAST DASHBOARD SNAPSHOT</span><time id="snapshot-time">Waiting for data</time><span id="refresh-note">Refreshes every 5 seconds</span></div>
+      </div>
+      <div class="connection-banner" id="connection-banner" role="status">Connecting to the local observation service. Health has not been established.</div>
+      <section class="health-grid" aria-label="Workspace health">
+        <article class="health-item"><span class="metric-label">DAEMON</span><strong id="daemon-value">Unknown</strong><span class="metric-detail" id="daemon-detail">Awaiting observation</span></article>
+        <article class="health-item"><span class="metric-label">CHECKOUT</span><strong id="checkout-value">Unknown</strong><span class="metric-detail" id="checkout-detail">Awaiting local inspection</span></article>
+        <article class="health-item"><span class="metric-label">BRANCH ALIGNMENT</span><strong id="branches-value">Unknown</strong><span class="metric-detail" id="branches-detail">Awaiting remote references</span></article>
+        <article class="health-item"><span class="metric-label">OPEN COMMANDS</span><strong id="queue-value">—</strong><span class="metric-detail" id="queue-detail">Awaiting mailbox observation</span></article>
+      </section>
+      <section class="attention-panel" id="attention-panel" aria-labelledby="attention-title" hidden><div class="section-heading"><h2 id="attention-title">Needs attention</h2><span class="badge tone-warning" id="attention-count"></span></div><ul id="attention-list" class="attention-list"></ul></section>
+      <section class="writer-panel" aria-labelledby="writer-title">
+        <div class="writer-icon" aria-hidden="true">↗</div>
+        <div class="writer-copy"><div class="writer-heading"><h2 id="writer-title">Writer lease</h2><span class="badge tone-neutral" id="writer-state">Unknown</span></div><p id="writer-objective">Waiting for the coordination record.</p><div class="writer-meta" id="writer-meta">One writer may hold authority in this workspace.</div></div>
+        <div class="lease-clock"><span id="lease-clock-label">LEASE REMAINING</span><strong id="lease-clock">—</strong></div>
+      </section>
+      <section id="agents" aria-labelledby="agents-title">
+        <div class="section-heading"><div><h2 id="agents-title">Agent activity</h2><p>All workspaces. Observed assignments and activity; scheduler state is unavailable.</p></div><span class="section-kicker">FOUR ROLES · READ-ONLY OBSERVATION</span></div>
+        <div class="role-grid" id="role-grid"></div>
+      </section>
+      <section class="panel work-items-panel" id="work-items" aria-labelledby="work-items-title">
+        <div class="section-heading panel-heading"><div><h2 id="work-items-title">Work items & handoffs</h2><p>All workspaces · recorded assignments, candidate reviews and integration evidence.</p></div><span class="count-badge" id="work-items-count">—</span></div>
+        <ol class="work-item-list" id="work-item-list"><li class="empty-state">Waiting for work-item evidence.</li></ol>
+        <div class="panel-footer" id="work-items-freshness">Work-item source not yet available.</div>
+      </section>
+      <section class="panel advisor-panel" id="advisors" aria-labelledby="advisors-title">
+        <div class="section-heading panel-heading"><div><h2 id="advisors-title">DeepSeek advice</h2><p>All workspaces · shared budgets and observed Pro / Flash consultations.</p></div><span class="badge tone-neutral" id="advisor-state">Unknown</span></div>
+        <div class="advisor-overview">
+          <div class="advisor-metrics" id="advisor-metrics"></div>
+          <div class="advisor-details" id="advisor-details"></div>
+        </div>
+        <div class="advisor-history-heading"><h3>Recent consultations</h3><span id="advisor-window" class="muted">Mailbox observation unavailable.</span></div>
+        <ol class="command-list advisor-list" id="advisor-list"><li class="empty-state">Waiting for consultation evidence.</li></ol>
+        <div class="panel-footer" id="advisor-freshness">Advisor source not yet available.</div>
+      </section>
+      <div class="content-grid">
+        <section class="panel commands-panel" id="commands" aria-labelledby="commands-title">
+          <div class="section-heading panel-heading"><div><h2 id="commands-title">Command trail</h2><p>Selected workspace · recent requests and their established outcomes.</p></div><span class="count-badge" id="commands-count">—</span></div>
+          <div class="filter-row"><label for="command-filter">Show</label><select id="command-filter"><option value="all">All outcomes</option><option value="open">Open / unresolved</option><option value="attention">Needs attention</option><option value="succeeded">Succeeded</option></select><span id="command-window" class="muted"></span></div>
+          <ol class="command-list" id="command-list"><li class="empty-state">Waiting for mailbox observations.</li></ol>
+          <div class="panel-footer" id="commands-freshness">Mailbox source not yet available.</div>
+        </section>
+        <section class="panel" id="proposals" aria-labelledby="proposals-title">
+          <div class="section-heading panel-heading"><div><h2 id="proposals-title">Proposal queue</h2><p>Advisory work for the next writer.</p></div><span class="count-badge" id="proposals-count">—</span></div>
+          <ul class="proposal-list" id="proposal-list"><li class="empty-state">Waiting for coordination observations.</li></ul>
+          <div class="panel-footer" id="proposals-freshness">Coordination source not yet available.</div>
+        </section>
+      </div>
+      <div class="content-grid lower-grid">
+        <section class="panel" id="verification" aria-labelledby="verification-title">
+          <div class="section-heading panel-heading"><div><h2 id="verification-title">Latest verification</h2><p>Evidence stays attached to the commit tested.</p></div><span class="badge tone-neutral" id="verification-state">Unknown</span></div>
+          <div class="verification-body" id="verification-body"><p class="empty-state">No verification observation is available yet.</p></div>
+        </section>
+        <section class="panel" id="changes" aria-labelledby="changes-title">
+          <div class="section-heading panel-heading"><div><h2 id="changes-title">Recent changes</h2><p>Commits observed in this checkout.</p></div><span class="section-kicker">GIT HISTORY</span></div>
+          <ol class="commit-list" id="commit-list"><li class="empty-state">Waiting for local history.</li></ol>
+        </section>
+      </div>
+      <section class="sources-section" aria-labelledby="sources-title"><div class="section-heading"><h2 id="sources-title">Observation sources</h2><p>Source age and errors remain visible after refresh.</p></div><div class="sources-grid" id="sources-grid"></div></section>
+      <footer class="page-footer"><span><span class="small-dot"></span> Local observation. No execution controls.</span><span>Dashboard availability does not establish daemon health.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+"""EE1 independent held-out fixtures and oracles, frozen before source exposure.
+
+This file is the frozen suite definition.  A separately authored adapter may
+translate the eventual implementation's documented interface, never the cases.
+"""
+
+import copy
+import hashlib
+import json
+
+
+def canonical(value):
+    return (
+        json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                   allow_nan=False) + "\n"
+    ).encode("utf-8")
+
+
+def source(identifier, content, *, state="success", parents=None):
+    return {
+        "id": identifier,
+        "provenance": {
+            "repository": "reviewer/heldout", "head": "a" * 40,
+            "path": "docs/evidence.txt", "blob": "b" * 40,
+            "start_line": 4, "end_line": 8,
+            "excerpt_sha256": None if content is None else hashlib.sha256(
+                content.encode("utf-8")).hexdigest(),
+        },
+        "content": content,
+        "classification": "source",
+        "state": state,
+        "severity": "warning",
+        "multiplicity": 17,
+        "redacted": False,
+        "truncated": None,
+        "model": None,
+        "parents": [] if parents is None else parents,
+    }
+
+
+def cases():
+    # H01 intentionally uses byte-distinct, visually similar Unicode alongside
+    # exact duplicates.  It retains failure evidence and partial identities.
+    repeated = "Failure: café / 東京 / 🧭; keep exact evidence.\n" * 45
+    records = [source("e0", repeated, state="failure")]
+    records.append(source("e1", repeated, state="tests-not-executed", parents=["e0"]))
+    records.append(source("e2", repeated, state="incomplete", parents=["e0", "e1"]))
+    records[2].update(multiplicity=1000000, redacted=True, severity="critical")
+    records.append(source("e3", repeated, state="unknown", parents=["e2"]))
+    records.append(source("e4", repeated.replace("café", "cafe\u0301")))
+    records[4]["provenance"].update(path="docs/decomposed.txt", blob="c" * 40)
+    missing = source("e5", None, state="missing", parents=["e3"])
+    missing["provenance"].update(repository=None, head=None, path=None, blob=None)
+    missing.update(redacted=None, truncated=None, severity=None)
+    records.append(missing)
+    derived = source("e6", "[REDACTED] model note: failure remains unresolved.",
+                     state="incomplete", parents=["e0", "e5"])
+    derived.update(classification="untrusted-derived", redacted=True,
+                   model={"issue": 950, "job": "heldout:job-1", "attempt": None,
+                          "artifact_sha256": "d" * 64,
+                          "content_sha256": derived["provenance"]["excerpt_sha256"]})
+    derived["provenance"].update(repository=None, head=None, path=None, blob=None)
+    records.append(derived)
+    valid = {"version": 1, "records": records}
+
+    cycle = {"version": 1, "records": [
+        source("cycle-a", "failure A", state="failure", parents=["cycle-b"]),
+        source("cycle-b", "failure B", state="failure", parents=["cycle-a"]),
+    ]}
+
+    # Recognizable test credential shape, intentionally fictional and never used.
+    credential = {"version": 1, "records": [source(
+        "credential", "aws_access_key_id=AKIAIOSFODNN7EXAMPLE\n"
+        "aws_secret_access_key=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\n"
+    )]}
+    duplicate_key = b'{"version":999,"version":1,"records":' + canonical(
+        [source("duplicate-key", "ordinary evidence")]).rstrip(b"\n") + b'}\n'
+
+    return [
+        {"id": "H01", "input": canonical(valid), "packet": copy.deepcopy(valid),
+         "oracle": {
+             "accept": True, "roundtrip_exact": True, "repeat_deterministic": True,
+             "complete_packet_budget_boundary": True,
+             "preserve_unicode_normalization_distinction": True,
+             "preserve_unknown_identity_and_failure_states": True,
+             "preserve_model_provenance_and_parent_order": True,
+         }},
+        {"id": "H02", "input": canonical(cycle), "packet": cycle,
+         "oracle": {"accept": False, "reason": "parent cycle"}},
+        {"id": "H03", "input": canonical(credential), "packet": credential,
+         "oracle": {"accept": False, "reason": "recognizable credential",
+                    "diagnostic_must_not_echo": ["AKIAIOSFODNN7EXAMPLE",
+                                                 "wJalrXUtnFEMI"]}},
+        {"id": "H04", "input": duplicate_key, "packet": None,
+         "oracle": {"accept": False, "reason": "duplicate JSON key, even if last value is valid"}},
+    ]
+
+
+if __name__ == "__main__":
+    for case in cases():
+        print(case["id"], hashlib.sha256(case["input"]).hexdigest(),
+              hashlib.sha256(canonical(case["oracle"])).hexdigest())

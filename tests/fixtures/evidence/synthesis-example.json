@@ -1,0 +1,6 @@
+{
+  "kind": "example_review",
+  "observations": [
+    "Check the returned status and the expected file contents."
+  ]
+}

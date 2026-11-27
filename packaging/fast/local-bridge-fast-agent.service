@@ -1,0 +1,17 @@
+[Unit]
+Description=Local Bridge Fast Single-Agent Daemon
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/local-bridge
+Environment=PATH=%h/Projects/local-bridge/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/Projects/local-bridge/.venv/bin/python %h/Projects/local-bridge/scripts/local_bridge_fast_agent.py --repo %h/Projects/local-bridge --poll-seconds 5
+Restart=always
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

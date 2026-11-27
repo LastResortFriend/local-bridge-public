@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "enabled": true,
+  "limits": {
+    "max_calls_per_run": 3,
+    "max_calls_per_day": 400,
+    "max_call_usd": "0.20",
+    "max_run_usd": "0.50",
+    "max_day_usd": "20.00"
+  },
+  "profiles": {
+    "flash": {
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "max_output_tokens": 65536,
+      "input_usd_per_million": "0.44",
+      "cached_input_usd_per_million": "0.014",
+      "output_usd_per_million": "1.32"
+    },
+    "pro": {
+      "model": "deepseek-v4-pro",
+      "reasoning_effort": "high",
+      "max_output_tokens": 16384,
+      "input_usd_per_million": "1.32",
+      "cached_input_usd_per_million": "0.044",
+      "output_usd_per_million": "3.96"
+    }
+  }
+}

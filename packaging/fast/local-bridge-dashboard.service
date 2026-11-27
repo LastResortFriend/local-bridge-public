@@ -1,0 +1,18 @@
+[Unit]
+Description=Local Bridge Read-only Dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/local-bridge
+Environment=PATH=%h/Projects/local-bridge/.venv/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/Projects/local-bridge/.venv/bin/python -m scripts.lbfast_dashboard --repo %h/Projects/local-bridge --port 8765
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target_basis_points": 2500,
+  "development_cases_sha256": "71b12224f1d5917014cf5ad9c18744da622f4990c5592eebe26dd7d7bbb5fac5",
+  "heldout_suite_sha256": "be9a8ee4cc9106469e593b6a6287a3f02a9c9d19f6d1ccf4a377494ca6868ffd",
+  "heldout_materialized_sha256": "ccdd9c3a3d47eec614348e37b13539e99ef5665a80fab7962eee56f452d82f8a",
+  "development_cases": [
+    "D01-duplicate-heavy",
+    "D02-unique",
+    "D03-states",
+    "D04-missing-redacted",
+    "D05-bad-hash",
+    "D06-conflict",
+    "D07-missing-parent",
+    "D08-budget",
+    "D09-example-replay"
+  ],
+  "heldout_cases": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+  ]
+}

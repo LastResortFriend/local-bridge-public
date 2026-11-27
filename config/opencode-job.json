@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "status-test-01",
+  "prompt": "Review the status operation and add a focused regression test for the returned branch and head fields in tests/test_fast_agent.py. Run that test module. Summarize the assertions and their results.",
+  "edit_paths": [
+    "tests/test_fast_agent.py"
+  ],
+  "tests": [
+    "tests/test_fast_agent.py"
+  ],
+  "session": null,
+  "steps": 24,
+  "wall_seconds": 1800,
+  "stall_seconds": 300
+}
